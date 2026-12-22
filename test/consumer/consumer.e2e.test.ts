@@ -8,11 +8,12 @@ import { z } from 'zod';
 import { createTestRepo, fixtureEnvironment, type TestRepo } from '../helpers/repo.js';
 
 /**
- * What a consumer of each supported semantic-release major installs beside this package. Up to 25 the stock release notes generator bundles no `conventionalcommits` preset and loads `conventional-changelog-writer` 8, so the consumer adds the 9.x preset.
+ * What a consumer of each supported semantic-release major installs beside this package. Up to 25 the stock release notes generator bundles no `conventionalcommits` preset and loads `conventional-changelog-writer` 8, so the consumer adds the 9.x preset; from 26 the generator ships a preset it can render.
  */
 const hosts: Readonly<Record<string, readonly string[]>> = {
   '24': ['semantic-release@24.2.9', 'conventional-changelog-conventionalcommits@9.3.1'],
   '25': ['semantic-release@25.0.9', 'conventional-changelog-conventionalcommits@9.3.1'],
+  '26': ['semantic-release@26.0.2'],
 };
 
 const major = process.env['SEMANTIC_RELEASE_MAJOR'] ?? '';

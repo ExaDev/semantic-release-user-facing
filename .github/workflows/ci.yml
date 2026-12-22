@@ -103,6 +103,9 @@ jobs:
             node: '22'
           - semantic-release: 25
             node: '22'
+          - semantic-release: 26
+            # The floor of semantic-release 26's own engines range.
+            node: '26.13'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
