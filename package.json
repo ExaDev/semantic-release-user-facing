@@ -40,20 +40,12 @@
   },
   "exports": {
     ".": {
-      "types": {
-        "import": "./dist/index.d.ts",
-        "require": "./dist/index.d.cts"
-      },
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./notes": {
-      "types": {
-        "import": "./dist/notes.d.ts",
-        "require": "./dist/notes.d.cts"
-      },
-      "import": "./dist/notes.js",
-      "require": "./dist/notes.cjs"
+      "types": "./dist/notes.d.ts",
+      "default": "./dist/notes.js"
     }
   },
   "files": [
@@ -67,8 +59,7 @@
     "semantic-release-plugin"
   ],
   "license": "MIT",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
+  "main": "./dist/index.js",
   "packageManager": "pnpm@12.4.1+sha512.2e81e399d73fe8390dab25e06aa788ab7a5908248d2f5a370f82b481147a6a7a367bf8048f9a6fdb6460f21a66f0542dedb8b94ca2c8723596741920b1656d4c",
   "peerDependencies": {
     "semantic-release": "^24.0.0 || ^25.0.0"
@@ -86,9 +77,10 @@
     "lint": "eslint . --fix --cache --max-warnings 0",
     "lint:check": "eslint . --cache --max-warnings 0",
     "prepare": "husky",
-    "prepublishOnly": "pnpm run lint:check && pnpm run typecheck && pnpm run test && tsdown && publint && attw --pack",
+    "prepublishOnly": "pnpm run lint:check && pnpm run typecheck && pnpm run test && tsdown && publint && attw --pack --profile esm-only",
     "release": "semantic-release",
     "test": "vitest run",
+    "test:consumer": "vitest run --config vitest.consumer.config.ts",
     "test:mutation": "stryker run stryker.config.ts",
     "typecheck": "tsc -p tsconfig.json"
   },
