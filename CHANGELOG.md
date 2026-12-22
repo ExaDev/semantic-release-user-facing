@@ -1,3 +1,13 @@
+## [1.1.0](https://github.com/ExaDev/semantic-release-user-facing/compare/v1.0.1...v1.1.0) (2026-12-22)
+
+### Features
+
+* support semantic-release 26 ([73c35b4](https://github.com/ExaDev/semantic-release-user-facing/commit/73c35b4c516983df62ebd2da483d784b914a9370))
+
+### Bug Fixes
+
+* load the plugins when they are named by package ([7eed8a0](https://github.com/ExaDev/semantic-release-user-facing/commit/7eed8a0c2e7b257f1f0d53f365615d6f8cfcecbd)), closes [#14](https://github.com/ExaDev/semantic-release-user-facing/issues/14)
+
 ## [1.0.1](https://github.com/ExaDev/semantic-release-user-facing/compare/v1.0.0...v1.0.1) (2026-10-12)
 
 ### Tests
