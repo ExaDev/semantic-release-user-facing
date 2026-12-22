@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "dependencies": {
     "picomatch": "4.0.7",
-    "zod": "4.6.5"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
