@@ -19,7 +19,7 @@ Each takes the stock plugin's own options unchanged, plus one key, `userFacing`.
 pnpm add -D semantic-release-user-facing
 ```
 
-`semantic-release` is a peer dependency. The package is ESM only. Replace the two stock plugins in the release configuration:
+`semantic-release` 24, 25 and 26 are supported. It is a peer dependency, and each entry point wraps the stock plugin that your copy of semantic-release ships, so 26 brings its own analyzer, notes generator and Node requirement (26.13 or later). The package is ESM only. Replace the two stock plugins in the release configuration:
 
 ```ts
 // release.config.ts
@@ -39,7 +39,14 @@ const config: Options = {
 export default config;
 ```
 
-The notes entry lists only what its preset lists: `angular` lists `feat`, `fix`, `perf` and `revert`, so a release cut by a `docs`, `refactor` or `chore` commit would have a version header and nothing under it. To list every type that can trigger a release, use `conventionalcommits` and give `presetConfig.types` a section for each type, with `conventional-changelog-conventionalcommits` installed at 9.x (`@semantic-release/release-notes-generator` loads `conventional-changelog-writer` 8, which cannot render the 10.x preset). [`release.config.ts`](https://github.com/ExaDev/semantic-release-user-facing/blob/main/release.config.ts) in this repository does this, deriving the types from the same list as its commit analyzer rules.
+The notes entry lists only what its preset lists: `angular` lists `feat`, `fix`, `perf` and `revert`, so a release cut by a `docs`, `refactor` or `chore` commit would have a version header and nothing under it. To list every type that can trigger a release, use `conventionalcommits` and give `presetConfig.types` a section for each type, with the preset that matches your semantic-release:
+
+| semantic-release | `conventional-changelog-conventionalcommits` |
+| --- | --- |
+| 24, 25 | Install 9.x yourself. Their notes generator loads `conventional-changelog-writer` 8, which cannot render the 10.x preset. |
+| 26 | Nothing to install: the notes generator brings 10.x. Remove a 9.x pin, or move it to 10.x. |
+
+ [`release.config.ts`](https://github.com/ExaDev/semantic-release-user-facing/blob/main/release.config.ts) in this repository does this, deriving the types from the same list as its commit analyzer rules.
 
 `@semantic-release/changelog` and `@semantic-release/github` read the notes the second entry point produces, so the changelog and the GitHub release body follow it. The two entry points are configured independently: a documentation commit can stay out of the release trigger yet appear in the notes by giving only the notes entry an `include` for it.
 
@@ -91,7 +98,7 @@ pnpm run lint:check
 pnpm run typecheck
 pnpm run test
 pnpm run build
-SEMANTIC_RELEASE_MAJOR=25 pnpm run test:consumer
+SEMANTIC_RELEASE_MAJOR=26 pnpm run test:consumer
 ```
 
-`pnpm run test` builds the package first, because the end-to-end cases run a real semantic-release dry run against a throwaway repository with the built entry points loaded by path. `pnpm run test:consumer` packs the package, installs it from the registry beside one supported semantic-release major and names the plugins as above; CI runs each major.
+`pnpm run test` builds the package first, because the end-to-end cases run a real semantic-release dry run against a throwaway repository with the built entry points loaded by path. `pnpm run test:consumer` packs the package, installs it from the registry beside semantic-release 24, 25 or 26 and names the plugins as above; CI runs all three.

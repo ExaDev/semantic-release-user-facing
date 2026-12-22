@@ -1,8 +1,8 @@
-import { analyzeCommits as analyzeStockCommits } from '@semantic-release/commit-analyzer';
 import type { AnalyzeCommitsContext, ReleaseType } from 'semantic-release';
 import { filterUserFacingCommits } from './filter-commits.js';
 import { createGitReader } from './git.js';
 import { readPluginConfig } from './options.js';
+import { stockAnalyzeCommits } from './stock-plugins.js';
 
 /**
  * What this plugin reads from semantic-release's analyze-commits context. The full context satisfies it.
@@ -26,6 +26,8 @@ export async function analyzeCommits(pluginConfig: unknown, context: AnalyzeComm
     commits.length,
     context.commits.length,
   );
+
+  const analyzeStockCommits = await stockAnalyzeCommits();
 
   return analyzeStockCommits(delegated, { ...context, commits });
 }
