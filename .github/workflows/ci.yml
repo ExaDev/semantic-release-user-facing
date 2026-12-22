@@ -88,7 +88,35 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm exec publint
-      - run: pnpm exec attw --pack
+      - run: pnpm exec attw --pack --profile esm-only
+
+  consumer:
+    name: Consumer (semantic-release ${{ matrix.semantic-release }})
+    needs: determine-runner
+    runs-on: ${{ fromJson(needs.determine-runner.outputs.selected-runner) }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - semantic-release: 24
+            node: '22'
+          - semantic-release: 25
+            node: '22'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86 # v6.0.10
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Installs the packed package beside that semantic-release major and names the plugins as the README does, so semantic-release's own loader resolves them.
+      - run: pnpm test:consumer
+        env:
+          SEMANTIC_RELEASE_MAJOR: ${{ matrix.semantic-release }}
 
   actionlint:
     name: Actionlint
@@ -188,7 +216,7 @@ jobs:
 
   required-checks:
     name: Required Checks
-    needs: [determine-runner, commitlint, lint, typecheck, actionlint, zizmor]
+    needs: [determine-runner, commitlint, lint, typecheck, consumer, actionlint, zizmor]
     # Always runs, even if a dependency failed, so it reports that failure itself rather than being skipped: a required check that is silently absent blocks a PR indefinitely instead of failing it visibly.
     if: always()
     runs-on: ${{ fromJson(needs.determine-runner.outputs.selected-runner) }}
@@ -207,7 +235,7 @@ jobs:
 
   release:
     name: Release
-    needs: [commitlint, lint, typecheck, actionlint, zizmor]
+    needs: [commitlint, lint, typecheck, consumer, actionlint, zizmor]
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     # Deliberately a GitHub-hosted runner, not the resolved one: npm trusted publishing only works from GitHub-hosted runners, so the OIDC token exchange cannot happen on the self-hosted fleet or Blacksmith.
     runs-on: ubuntu-latest

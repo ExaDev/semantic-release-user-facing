@@ -19,7 +19,7 @@ Each takes the stock plugin's own options unchanged, plus one key, `userFacing`.
 pnpm add -D semantic-release-user-facing
 ```
 
-`semantic-release` is a peer dependency. Replace the two stock plugins in the release configuration:
+`semantic-release` is a peer dependency. The package is ESM only. Replace the two stock plugins in the release configuration:
 
 ```ts
 // release.config.ts
@@ -91,6 +91,7 @@ pnpm run lint:check
 pnpm run typecheck
 pnpm run test
 pnpm run build
+SEMANTIC_RELEASE_MAJOR=25 pnpm run test:consumer
 ```
 
-`pnpm run test` builds the package first, because the end-to-end cases run a real semantic-release dry run against a throwaway repository with the built entry points loaded by path.
+`pnpm run test` builds the package first, because the end-to-end cases run a real semantic-release dry run against a throwaway repository with the built entry points loaded by path. `pnpm run test:consumer` packs the package, installs it from the registry beside one supported semantic-release major and names the plugins as above; CI runs each major.
