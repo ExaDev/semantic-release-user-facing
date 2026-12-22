@@ -1,1 +1,1 @@
-npx pnpm run typecheck && npx pnpm run test && npx pnpm run build
+pnpm run typecheck && pnpm run test && pnpm run build
